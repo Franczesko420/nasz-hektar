@@ -13,7 +13,7 @@
 <meta property="og:title" content="Nasz Hektar, agroturystyka koło Kołobrzegu">
 <meta property="og:description" content="Spotkania z kucykami dla rodzin z dziećmi, chleb na zakwasie, warsztaty, wycieczki szkolne i nocleg w Charzynie, 13 km od Kołobrzegu.">
 <meta property="og:image" content="https://www.naszhektar.pl/images/projects/k1.JPG">
-<link rel="icon" href="https://www.naszhektar.pl/images/favicon.png">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
@@ -55,7 +55,7 @@ a{color:inherit}
 img,svg,iframe{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--granat);outline-offset:2px}
-.info :focus-visible,.wypiek :focus-visible,.ciemne :focus-visible,.stopka :focus-visible,.dymek :focus-visible{outline-color:#fff}
+.wypiek :focus-visible,.ciemne :focus-visible,.stopka :focus-visible,.dymek :focus-visible{outline-color:#fff}
 [hidden]{display:none!important}
 section{padding:clamp(52px,6.4vw,92px) var(--bok)}
 .srodek{max-width:1200px;margin-inline:auto}
@@ -84,15 +84,7 @@ section{padding:clamp(52px,6.4vw,92px) var(--bok)}
 .link{display:inline-block;padding:10px 0;font-weight:700;color:var(--link);text-underline-offset:4px}
 .link:hover{color:var(--granat)}
 
-/* pasek i nagłówek */
-.info{background:var(--granat);color:#fff;font-size:16px;padding-inline:var(--bok)}
-.info .srodek{display:flex;align-items:center;gap:8px 34px;min-height:42px}
-.info a{text-decoration:none}
-.info a:hover{text-decoration:underline;text-underline-offset:3px}
-.info .prawo{margin-left:auto;display:flex;align-items:center;gap:6px}
-.info .prawo>a:first-child{margin-right:12px}
-.ikona{display:grid;place-items:center;width:36px;height:36px}
-.ikona svg{width:19px;height:19px}
+/* nagłówek */
 .gora{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--linia);padding-inline:var(--bok)}
 .gora .srodek{display:flex;align-items:center;gap:16px;min-height:82px}
 .logo{flex:none}
@@ -113,16 +105,17 @@ section{padding:clamp(52px,6.4vw,92px) var(--bok)}
 
 /* początek strony */
 .hero{padding-block:36px 44px}
-.hero .srodek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr) minmax(0,.638fr);gap:10px}
-.hero-t{align-self:center;padding-right:clamp(20px,3.4vw,52px)}
-.hero-t .wstep{margin-top:18px}
+.hero .srodek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px);align-items:center}
 .oceny{margin-top:22px}
 .oceny a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .oceny a:hover{text-decoration:underline;text-underline-offset:4px}
 .gwiazdki{display:flex;gap:1px;color:var(--pomarancz)}
 .gwiazdki svg{width:20px;height:20px}
-.kafle{display:grid;grid-template-rows:1fr 1fr;gap:10px}
-.kafel{position:relative;display:block;border-radius:4px;overflow:hidden;text-decoration:none}
+.hero .dzwon .btn{flex:1 1 0}
+.sociale{margin-top:12px}
+.sociale .btn{flex:1 1 0;padding-inline:10px}
+.kafle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kafel{aspect-ratio:1.08;position:relative;display:block;border-radius:4px;overflow:hidden;text-decoration:none}
 .kafel b{position:absolute;left:0;bottom:0;background:#fff;color:var(--granat);padding:9px 16px 8px 14px;font-size:18px;line-height:1.25;border-radius:0 4px 0 0}
 @media(hover:hover){.kafel:hover b{background:var(--pomarancz);color:var(--granat-c)}}
 
@@ -136,7 +129,7 @@ section{padding:clamp(52px,6.4vw,92px) var(--bok)}
 .plakat>span:last-child svg{width:30px;height:30px;flex:none}
 .film:has(.plakat:focus-visible){outline:3px solid var(--granat);outline-offset:2px}
 .ciemne .film:has(.plakat:focus-visible){outline-color:#fff}
-.hero .film .foto>span{left:calc(50% - 15cqh)}
+.kino li:first-child .foto>span{left:calc(50% - 15cqh)}
 
 /* najbliższy wypiek */
 .wypiek{background:var(--granat);color:#fff;padding:18px var(--bok)}
@@ -166,6 +159,7 @@ section{padding:clamp(52px,6.4vw,92px) var(--bok)}
 .szare .dane,.szare .dane>div{border-color:#cdd1db}
 .para{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
 .para>div{border-radius:4px;overflow:hidden;aspect-ratio:1.45}
+@media(min-width:901px){#chleb .dwa>div:first-child{display:flex;flex-direction:column}.para{flex:1}.para>div{aspect-ratio:auto;min-height:200px}}
 .kartka{align-self:start;background:var(--szary);border-radius:4px;padding:clamp(20px,2.6vw,34px)}
 .kartka h3{font-size:25px}
 .kartka fieldset{border:0;margin:20px 0 0;padding:0}
@@ -220,13 +214,18 @@ section{padding:clamp(52px,6.4vw,92px) var(--bok)}
 /* nocleg, o nas */
 .jedno{border-radius:4px;overflow:hidden;aspect-ratio:1.5;align-self:center}
 .o-nas-w{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:center}
+.oferta{margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,56px)}
+.oferta p{margin-top:4px}
+.oferta a{color:var(--link);text-underline-offset:4px}
+.oferta a:hover{color:var(--granat)}
 figure{margin:0}
 figcaption{margin-top:8px;font-size:16px}
 
 /* galeria */
 .ciemne{background:var(--granat);color:#fff}
-.kino{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:clamp(24px,3vw,44px);align-items:center}
-.kino ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kino-t{display:flex;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:28px}
+.kino-t .sociale{margin:0;flex:0 0 min(480px,50%)}
+.kino ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .kino h3{font-size:18px;margin-top:12px}
 .album{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(140px,14.6vw,206px);grid-auto-flow:dense;gap:10px}
 .album>div{overflow:hidden;border-radius:4px}
@@ -234,9 +233,9 @@ figcaption{margin-top:8px;font-size:16px}
 
 /* kontakt */
 .kontakt-w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
-.kontakt-w .dane a{display:inline-block;margin-block:-10px;padding-block:10px;font-weight:700;color:var(--link);text-underline-offset:4px}
-.kontakt-w .dane .duzy{font-size:26px;font-weight:900;line-height:1.2;color:var(--granat);text-decoration:none;white-space:nowrap}
-.kontakt-w .dane .duzy:hover{text-decoration:underline}
+.hero .dane a{display:inline-block;margin-block:-10px;padding-block:10px;font-weight:700;color:var(--link);text-underline-offset:4px}
+.hero .dane .duzy{font-size:26px;font-weight:900;line-height:1.2;color:var(--granat);text-decoration:none;white-space:nowrap}
+.hero .dane .duzy:hover{text-decoration:underline}
 .umow{margin-top:24px;font-weight:700}
 .umow+.rzad{margin-top:16px}
 .mapa{position:relative;min-height:470px;background:#e3e6ec;display:grid;place-items:center;border-radius:4px;overflow:hidden}
@@ -267,29 +266,24 @@ figcaption{margin-top:8px;font-size:16px}
   .gora .btn{margin-left:auto}
   .menu{display:block}
 }
-@media(max-width:1080px){
-  .hero .srodek{grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,.8fr)}
-  .kafle{align-self:start;aspect-ratio:.436}
-}
 @media(max-width:900px){
-  .info .godz{display:none}
-  .hero-t{padding-right:20px}
   .dwa,.kontakt-w{grid-template-columns:minmax(0,1fr)}
   #nocleg .dwa,.o-nas-w{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kucyki-w{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:28px}
   .cena{padding:8px 14px;font-size:16px}
   .cena b{font-size:34px}
-  .kino{grid-template-columns:minmax(0,1fr)}
+  .hero .dane>div{grid-template-columns:5.4em minmax(0,1fr)}
+  .hero .dzwon .btn{padding-inline:8px;white-space:nowrap}
+  .sociale .btn{flex-direction:column;gap:4px;padding:8px 4px;font-size:16px}
+  .hero .kafle{align-self:stretch}
+  .hero .kafel{aspect-ratio:auto;min-height:150px}
+  .hero .kafel b{font-size:16px;padding:7px 12px 6px 10px}
+  .oferta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .warsztaty-w{grid-template-columns:minmax(0,1fr) 230px}
   .szkoly{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
   .opinie-w{align-items:start}
   .album{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:21vw}
   .stopka .kolumny{grid-template-columns:1fr 1fr}
-}
-@media(max-width:800px){
-  .hero .srodek{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
-  .kafle{align-self:stretch;aspect-ratio:auto}
-  .hero-t{grid-column:1/-1;padding:0 0 18px}
 }
 @media(max-width:700px){
   /* żeby nagłówek i dolny pasek nie zasłaniały tego, do czego przewija się strona */
@@ -297,7 +291,7 @@ figcaption{margin-top:8px;font-size:16px}
   section{scroll-margin-top:-40px}
   #zamow,#wycieczki{scroll-margin-top:8px}
   body{font-size:17px}
-  .info,.gora .btn{display:none}
+  .gora .btn{display:none}
   /* nagłówek chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę */
   .gora{transition:transform .2s}
   .gora.schowana:not(:has(:focus-visible)){transform:translateY(-100%)}
@@ -305,9 +299,13 @@ figcaption{margin-top:8px;font-size:16px}
   .logo{flex:0 1 200px}
   .logo img{width:100%;height:auto}
   .hero{padding-block:20px 24px}
-  .hero-t{padding-bottom:10px}
-  .hero-t .wstep{margin-top:10px;line-height:1.45}
-  .hero-t .rzad{display:none}
+  .hero .srodek{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hero .dane{margin-top:16px}
+  .hero .dzwon{display:none}
+  .sociale{gap:8px}
+  .kino-t{display:block;margin-bottom:18px}
+  .kino-t .sociale{margin-top:20px}
+  .oferta{grid-template-columns:minmax(0,1fr);gap:18px}
   .oceny{margin-top:2px}
   .kafel b{font-size:16px;padding:7px 12px 6px 10px}
   .wypiek{padding-block:16px}
@@ -328,7 +326,7 @@ figcaption{margin-top:8px;font-size:16px}
   .kino li{flex:0 0 min(68%,290px);scroll-snap-align:start}
   .album{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:32vw;gap:8px}
   .mapa{min-height:460px;margin-inline:calc(var(--bok)*-1);border-radius:0}
-  #kontakt{padding-bottom:0}
+  #dojazd{padding-bottom:0}
   .stopka{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   .kolumny>div:first-child,.kolumny>div:nth-child(3){grid-column:1/-1}
   .kolumny>div:nth-child(3){order:1}
@@ -340,7 +338,8 @@ figcaption{margin-top:8px;font-size:16px}
   .pasek svg{width:22px;height:22px}
 }
 @media(max-width:350px){
-  .dane>div{grid-template-columns:5.6em minmax(0,1fr);gap:2px 10px}
+  .dane>div,.hero .dane>div{grid-template-columns:5.2em minmax(0,1fr);gap:2px 8px}
+  .hero .dane{font-size:16px}
   .oceny a{gap:8px}
   .oceny .gwiazdki svg{width:17px}
   .cena{padding-inline:10px;font-size:15px}
@@ -380,79 +379,128 @@ figcaption{margin-top:8px;font-size:16px}
 
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 
-<div class="info">
-  <div class="srodek">
-    <a href="#kontakt">Charzyno 13a koło Kołobrzegu</a>
-    <span class="godz">Odwiedziny po umówieniu</span>
-    <div class="prawo">
-      <a href="mailto:naszhektar@gmail.com">naszhektar@gmail.com</a>
-      <a class="ikona" href="https://www.facebook.com/naszhektar/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
-      <a class="ikona" href="https://www.instagram.com/nasz_hektar/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-      <a class="ikona" href="https://www.tiktok.com/@nasz.hektar" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
-    </div>
-  </div>
-</div>
-
 <header class="gora">
   <div class="srodek">
-    <a class="logo" href="#poczatek" aria-label="Nasz Hektar, początek strony"><img src="https://www.naszhektar.pl/images/logo.png" width="320" height="60" alt="Nasz Hektar"></a>
+    <a class="logo" href="#poczatek" aria-label="Nasz Hektar, początek strony"><img src="img/logo.png" width="320" height="60" alt="Nasz Hektar"></a>
     <nav aria-label="Menu główne">
       <ul>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#o-nas">O&nbsp;nas</a></li>
+        <li><a href="#galeria">Galeria</a></li>
         <li><a href="#kucyki">Kucyki</a></li>
         <li><a href="#chleb">Chleb</a></li>
         <li><a href="#warsztaty">Warsztaty</a></li>
         <li><a href="#wycieczki">Wycieczki</a></li>
         <li><a href="#nocleg">Nocleg</a></li>
-        <li><a href="#galeria">Galeria</a></li>
-        <li><a href="#o-nas">O&nbsp;nas</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
     <a class="btn btn-o" href="tel:+48600331860"><svg aria-hidden="true"><use href="#i-tel"/></svg>600&nbsp;331&nbsp;860</a>
     <details class="menu">
       <summary><svg aria-hidden="true"><use href="#i-menu"/></svg>Menu</summary>
       <ul>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#o-nas">O&nbsp;nas</a></li>
+        <li><a href="#galeria">Filmy i&nbsp;zdjęcia</a></li>
         <li><a href="#kucyki">Spotkania z&nbsp;kucykami</a></li>
         <li><a href="#chleb">Chleb na zakwasie</a></li>
         <li><a href="#warsztaty">Warsztaty</a></li>
         <li><a href="#wycieczki">Wycieczki szkolne</a></li>
         <li><a href="#nocleg">Nocleg</a></li>
-        <li><a href="#galeria">Filmy i&nbsp;zdjęcia</a></li>
-        <li><a href="#o-nas">O&nbsp;nas</a></li>
-        <li><a href="#kontakt">Kontakt i&nbsp;dojazd</a></li>
+        <li><a href="#dojazd">Dojazd</a></li>
       </ul>
     </details>
   </div>
 </header>
 
 <main id="tresc">
-<section class="hero">
+<section class="hero" id="kontakt">
   <div class="srodek">
     <div class="hero-t">
       <h1>Gospodarstwo agroturystyczne koło&nbsp;Kołobrzegu</h1>
-      <p class="wstep">Spotkania z&nbsp;kucykami dla rodzin z&nbsp;dziećmi, chleb na zakwasie, <a href="#warsztaty">warsztaty</a> i&nbsp;<a href="#wycieczki">wycieczki szkolne</a>. Na nocleg zapraszamy do <a href="#nocleg">Domku Lawendowego</a>.</p>
-      <div class="rzad">
-        <a class="btn btn-p" href="tel:+48600331860"><svg aria-hidden="true"><use href="#i-tel"/></svg>Zadzwoń: 600&nbsp;331&nbsp;860</a>
-        <a class="btn btn-o" href="#kontakt"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jak dojechać</a>
+      <dl class="dane">
+        <div><dt>Telefon</dt><dd><a class="duzy" href="tel:+48600331860">600&nbsp;331&nbsp;860</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:naszhektar@gmail.com">naszhektar@gmail.com</a></dd></div>
+        <div><dt>Messenger</dt><dd><a href="https://m.me/naszhektar" target="_blank" rel="noopener">napisz do nas</a></dd></div>
+        <div><dt>Adres</dt><dd>Charzyno 13a, <span class="nb">78-122 Charzyno</span></dd></div>
+      </dl>
+      <div class="rzad dzwon">
+        <a class="btn btn-p" href="tel:+48600331860"><svg aria-hidden="true"><use href="#i-tel"/></svg>Zadzwoń</a>
+        <a class="btn btn-c" href="#dojazd"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jak dojechać</a>
       </div>
-      <p class="oceny">
-        <a href="#opinie"><span class="gwiazdki" aria-hidden="true"><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg></span>5,0 w&nbsp;Google, 10&nbsp;opinii</a>
-      </p>
+      <div class="rzad sociale">
+        <a class="btn btn-o" href="https://www.facebook.com/naszhektar/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+        <a class="btn btn-o" href="https://www.instagram.com/nasz_hektar/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+        <a class="btn btn-o" href="https://www.tiktok.com/@nasz.hektar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a>
+      </div>
     </div>
     <div class="kafle">
-      <a class="kafel" href="#kucyki"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k6.JPG" width="750" height="600" fetchpriority="high" alt="Kucyk z jasną grzywą na łące"></span></span><b>Kucyki</b></a>
-      <a class="kafel" href="#chleb"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k4.JPG" width="750" height="600" fetchpriority="high" alt="Bochenki chleba posypane ziarnami"></span></span><b>Chleb</b></a>
+      <a class="kafel" href="#kucyki"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k6.webp" width="750" height="600" fetchpriority="high" alt="Kucyk z jasną grzywą na łące"></span></span><b>Kucyki</b></a>
+      <a class="kafel" href="#chleb"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k4.webp" width="750" height="600" fetchpriority="high" alt="Bochenki chleba posypane ziarnami"></span></span><b>Chleb</b></a>
+      <a class="kafel" href="#wycieczki"><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="img/k1.webp" width="750" height="600" fetchpriority="high" alt="Owce przed drewnianą bramą gospodarstwa"></span></span><b>Wycieczki szkolne</b></a>
+      <a class="kafel" href="#nocleg"><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="img/k6.webp" width="750" height="600" fetchpriority="high" alt="Zachód słońca nad łąką"></span></span><b>Nocleg</b></a>
     </div>
-    <div class="film" data-id="7683424622137675040" data-tytul="Film: Życie na wsi"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7683424622137675040" target="_blank" rel="noopener" aria-label="Zobacz film: Życie na wsi"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k1.JPG" width="750" height="600" fetchpriority="high" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div>
   </div>
 </section>
 
-<div class="wypiek" role="region" aria-label="Najbliższy wypiek">
+<section class="szare" id="o-nas">
   <div class="srodek">
-    <p id="najblizszy"><span>Chleb pieczemy <b>we wtorki i&nbsp;piątki</b><i>.</i></span> <span>Odbiór 16:00–18:00.</span></p>
-    <a class="btn btn-p" href="#zamow">Zamów chleb</a>
+    <div class="dwa o-nas-w">
+      <div>
+        <h2>O&nbsp;nas</h2>
+        <p class="wstep">Jesteśmy Kasia i&nbsp;Paweł, prowadzimy małe gospodarstwo w&nbsp;Charzynie, 13&nbsp;km od Kołobrzegu. Mamy owce, kury, kucyki i&nbsp;konie.</p>
+        <p class="wstep">Stawiamy na jakość, nie na ilość: szanujemy nasze zwierzęta i&nbsp;dbamy o&nbsp;nie każdego dnia.</p>
+      <p class="oceny">
+        <a href="#opinie"><span class="gwiazdki" aria-hidden="true"><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg><svg><use href="#i-gw"/></svg></span>5,0 w&nbsp;Google, 10&nbsp;opinii</a>
+      </p>
+      </div>
+      <figure><div class="jedno"><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="img/k5.webp" width="750" height="600" loading="lazy" alt="Kobieta z wiklinowym koszem przy stoisku z chlebem i drożdżówkami"></span></span></div><figcaption>Nasz chleb i&nbsp;drożdżówki</figcaption></figure>
+    </div>
+    <ul class="oferta">
+      <li><h3><a href="#kucyki">Spotkania z&nbsp;kucykami</a></h3><p>Dwie godziny z&nbsp;kucykami dla rodziny z&nbsp;dziećmi, bez innych gości.</p></li>
+      <li><h3><a href="#chleb">Chleb na zakwasie</a></h3><p>Pieczemy we wtorki i&nbsp;piątki. Chleb zamówisz na tej stronie.</p></li>
+      <li><h3><a href="#warsztaty">Warsztaty</a></h3><p>Pieczenie chleba, kobiece wieczory i&nbsp;spotkania z&nbsp;żywymi sowami.</p></li>
+      <li><h3><a href="#wycieczki">Wycieczki szkolne</a></h3><p>„Zielone Lekcje” dla grup ze szkół i&nbsp;przedszkoli.</p></li>
+      <li><h3><a href="#nocleg">Nocleg</a></h3><p>Domek Lawendowy na terenie gospodarstwa.</p></li>
+      <li id="kroliki"><h3>Hodowla królików</h3><p>Hodujemy króliki rasy baran francuski.</p></li>
+    </ul>
   </div>
-</div>
+</section>
+
+<section class="ciemne" id="galeria">
+  <div class="srodek">
+    <div class="kino">
+      <div class="kino-t">
+        <div>
+          <h2>Filmy i&nbsp;zdjęcia</h2>
+          <p class="wstep">Nowe filmy i&nbsp;zdjęcia z&nbsp;gospodarstwa znajdziesz na naszych profilach.</p>
+        </div>
+        <div class="rzad sociale">
+          <a class="btn btn-o" href="https://www.facebook.com/naszhektar/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+          <a class="btn btn-o" href="https://www.instagram.com/nasz_hektar/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+          <a class="btn btn-o" href="https://www.tiktok.com/@nasz.hektar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a>
+        </div>
+      </div>
+      <ul>
+        <li><div class="film" data-id="7683424622137675040" data-tytul="Film: Życie na wsi"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7683424622137675040" target="_blank" rel="noopener" aria-label="Zobacz film: Życie na wsi"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k1.webp" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div><h3>Życie na wsi</h3></li>
+        <li><div class="film" data-id="7696925090369309984" data-tytul="Film: Plotki z owczarni"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7696925090369309984" target="_blank" rel="noopener" aria-label="Zobacz film: Plotki z owczarni"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="img/k3.webp" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div><h3>Plotki z&nbsp;owczarni</h3></li>
+        <li><div class="film" data-id="7663100077090573601" data-tytul="Film: Tak powstaje nasz chleb"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7663100077090573601" target="_blank" rel="noopener" aria-label="Zobacz film: Tak powstaje nasz chleb"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k4.webp" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div><h3>Tak powstaje nasz chleb</h3></li>
+        <li><div class="film" data-id="7655923086004342048" data-tytul="Film: Poranna kawa"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7655923086004342048" target="_blank" rel="noopener" aria-label="Zobacz film: Poranna kawa"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="img/k1.webp" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div><h3>Poranna kawa</h3></li>
+      </ul>
+    </div>
+    <div class="album">
+      <div><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="img/k3.webp" width="750" height="600" loading="lazy" alt="Owce na zielonym pastwisku"></span></span></div>
+      <div class="wys"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="img/k2.webp" width="750" height="600" loading="lazy" alt="Dwie kury o brązowo-białych piórach"></span></span></div>
+      <div><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k2.webp" width="750" height="600" loading="lazy" alt="Kosz jajek w odcieniach błękitu, zieleni i brązu"></span></span></div>
+      <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="img/k5.webp" width="750" height="600" loading="lazy" alt="Dłoń z pudełkiem świeżych malin"></span></span></div>
+      <div><span class="foto"><span style="--x:118;--y:12;--w:252;--h:231"><img src="img/k6.webp" width="750" height="600" loading="lazy" alt="Owca je z ręki"></span></span></div>
+      <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="img/k3.webp" width="750" height="600" loading="lazy" alt="Owce na łące, nisko nad nimi słońce"></span></span></div>
+      <div class="wys"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="img/k5.webp" width="750" height="600" loading="lazy" alt="Pomidory dojrzewające na krzaku"></span></span></div>
+      <div><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k5.webp" width="750" height="600" loading="lazy" alt="Ogórki, pomidor i borówki w emaliowanym durszlaku"></span></span></div>
+      <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="img/k1.webp" width="750" height="600" loading="lazy" alt="Zimowy zachód słońca nad ośnieżonym płotem"></span></span></div>
+      <div><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k3.webp" width="750" height="600" loading="lazy" alt="Dwa jagnięta w wysokiej trawie"></span></span></div>
+    </div>
+  </div>
+</section>
 
 <section class="szare" id="kucyki">
   <div class="srodek kucyki-w">
@@ -461,8 +509,8 @@ figcaption{margin-top:8px;font-size:16px}
       <p class="wstep">Dwugodzinne spotkanie dla rodziny z&nbsp;dziećmi, bez innych gości.</p>
     </div>
     <div class="k-foto">
-      <div class="film" data-id="7690546451847466272" data-tytul="Film: Kucyki z Naszego Hektara"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7690546451847466272" target="_blank" rel="noopener" aria-label="Zobacz film: Kucyki z Naszego Hektara"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k6.JPG" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div>
-      <div class="portret"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="https://www.naszhektar.pl/images/projects/k6.JPG" width="750" height="600" loading="lazy" alt="Dwa kucyki zimą, jeden w granatowej derce"></span></span></div>
+      <div class="film" data-id="7690546451847466272" data-tytul="Film: Kucyki z Naszego Hektara"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7690546451847466272" target="_blank" rel="noopener" aria-label="Zobacz film: Kucyki z Naszego Hektara"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="img/k6.webp" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div>
+      <div class="portret"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="img/k6.webp" width="750" height="600" loading="lazy" alt="Dwa kucyki zimą, jeden w granatowej derce"></span></span></div>
       <p class="cena"><b>100&nbsp;zł</b><span>od osoby</span> <span>za 2&nbsp;godziny</span></p>
     </div>
     <div class="k-dane">
@@ -483,6 +531,13 @@ figcaption{margin-top:8px;font-size:16px}
   </div>
 </section>
 
+<div class="wypiek" role="region" aria-label="Najbliższy wypiek">
+  <div class="srodek">
+    <p id="najblizszy"><span>Chleb pieczemy <b>we wtorki i&nbsp;piątki</b><i>.</i></span> <span>Odbiór 16:00–18:00.</span></p>
+    <a class="btn btn-p" href="#zamow">Zamów chleb</a>
+  </div>
+</div>
+
 <section id="chleb">
   <div class="srodek dwa">
     <div>
@@ -496,8 +551,8 @@ figcaption{margin-top:8px;font-size:16px}
         <div><dt>Oprócz chleba</dt><dd>sezonowo drożdżówki, kolorowe jajka i&nbsp;deski bukowe „Owca”</dd></div>
       </dl>
       <div class="para">
-        <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="https://www.naszhektar.pl/images/projects/k4.JPG" width="750" height="600" loading="lazy" alt="Dwa okrągłe bochenki z popękaną skórką"></span></span></div>
-        <div><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="https://www.naszhektar.pl/images/projects/k4.JPG" width="750" height="600" loading="lazy" alt="Przekrojony chleb z żurawiną"></span></span></div>
+        <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="img/k4.webp" width="750" height="600" loading="lazy" alt="Dwa okrągłe bochenki z popękaną skórką"></span></span></div>
+        <div><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="img/k4.webp" width="750" height="600" loading="lazy" alt="Przekrojony chleb z żurawiną"></span></span></div>
       </div>
     </div>
     <div class="kartka" id="zamow">
@@ -567,10 +622,10 @@ figcaption{margin-top:8px;font-size:16px}
           <a class="btn btn-p" data-sms="Zapytaj SMS-em o terminy" data-temat="Warsztaty w Naszym Hektarze" data-tresc="Dzień dobry! Kiedy będą najbliższe warsztaty?&#10;Interesują mnie: &#10;Liczba osób: " href="mailto:naszhektar@gmail.com?subject=Warsztaty%20w%20Naszym%20Hektarze">Zapytaj o&nbsp;najbliższe warsztaty</a>
         </div>
       </div>
-      <div class="film" data-id="7651147717019716897" data-tytul="Film: Warsztaty Upiecz sobie chleb"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7651147717019716897" target="_blank" rel="noopener" aria-label="Zobacz film: Warsztaty Upiecz sobie chleb"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="https://www.naszhektar.pl/images/projects/k4.JPG" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div>
+      <div class="film" data-id="7651147717019716897" data-tytul="Film: Warsztaty Upiecz sobie chleb"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7651147717019716897" target="_blank" rel="noopener" aria-label="Zobacz film: Warsztaty Upiecz sobie chleb"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="img/k4.webp" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div>
     </div>
     <div class="szkoly" id="wycieczki">
-      <div><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="https://www.naszhektar.pl/images/projects/k1.JPG" width="750" height="600" loading="lazy" alt="Owce przed drewnianą bramą gospodarstwa"></span></span></div>
+      <div><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="img/k1.webp" width="750" height="600" loading="lazy" alt="Owce przed drewnianą bramą gospodarstwa"></span></span></div>
       <div>
         <h3>Wycieczki szkolne „Zielone Lekcje”</h3>
         <p>Zapraszamy grupy ze szkół i&nbsp;przedszkoli. Dzieci poznają zwierzęta i&nbsp;życie na wsi, jest też czas na rozmowy, gry i&nbsp;zabawę. We wrześniu 2026 gościliśmy przedszkolaki ze szkoły w&nbsp;Charzynie.</p>
@@ -595,64 +650,18 @@ figcaption{margin-top:8px;font-size:16px}
         <a class="btn btn-o" data-sms="Zapytaj SMS-em" data-temat="Nocleg w Domku Lawendowym" data-tresc="Dzień dobry! Chcę zapytać o nocleg w Domku Lawendowym.&#10;Od kiedy do kiedy: &#10;Liczba osób: " href="mailto:naszhektar@gmail.com?subject=Nocleg%20w%20Domku%20Lawendowym">Zapytaj e-mailem</a>
       </div>
     </div>
-    <div class="jedno"><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="https://www.naszhektar.pl/images/projects/k6.JPG" width="750" height="600" loading="lazy" alt="Zachód słońca nad łąką"></span></span></div>
+    <div class="jedno"><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="img/k6.webp" width="750" height="600" loading="lazy" alt="Zachód słońca nad łąką"></span></span></div>
   </div>
 </section>
 
-<section class="ciemne" id="galeria">
-  <div class="srodek">
-    <div class="kino">
-      <div>
-        <h2>Filmy i&nbsp;zdjęcia</h2>
-        <p class="wstep">Nowe filmy z&nbsp;gospodarstwa publikujemy na TikToku.</p>
-        <div class="rzad"><a class="btn btn-o" href="https://www.tiktok.com/@nasz.hektar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>Nasz TikTok</a></div>
-      </div>
-      <ul>
-        <li><div class="film" data-id="7696925090369309984" data-tytul="Film: Plotki z owczarni"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7696925090369309984" target="_blank" rel="noopener" aria-label="Zobacz film: Plotki z owczarni"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="https://www.naszhektar.pl/images/projects/k3.JPG" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div><h3>Plotki z&nbsp;owczarni</h3></li>
-        <li><div class="film" data-id="7663100077090573601" data-tytul="Film: Tak powstaje nasz chleb"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7663100077090573601" target="_blank" rel="noopener" aria-label="Zobacz film: Tak powstaje nasz chleb"><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k4.JPG" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div><h3>Tak powstaje nasz chleb</h3></li>
-        <li><div class="film" data-id="7655923086004342048" data-tytul="Film: Poranna kawa"><a class="plakat" href="https://www.tiktok.com/@nasz.hektar/video/7655923086004342048" target="_blank" rel="noopener" aria-label="Zobacz film: Poranna kawa"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="https://www.naszhektar.pl/images/projects/k1.JPG" width="750" height="600" loading="lazy" alt=""></span></span><span><svg aria-hidden="true"><use href="#i-graj"/></svg>Zobacz film</span></a></div><h3>Poranna kawa</h3></li>
-      </ul>
-    </div>
-    <div class="album">
-      <div><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="https://www.naszhektar.pl/images/projects/k3.JPG" width="750" height="600" loading="lazy" alt="Owce na zielonym pastwisku"></span></span></div>
-      <div class="wys"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="https://www.naszhektar.pl/images/projects/k2.JPG" width="750" height="600" loading="lazy" alt="Dwie kury o brązowo-białych piórach"></span></span></div>
-      <div><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k2.JPG" width="750" height="600" loading="lazy" alt="Kosz jajek w odcieniach błękitu, zieleni i brązu"></span></span></div>
-      <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="https://www.naszhektar.pl/images/projects/k5.JPG" width="750" height="600" loading="lazy" alt="Dłoń z pudełkiem świeżych malin"></span></span></div>
-      <div><span class="foto"><span style="--x:118;--y:12;--w:252;--h:231"><img src="https://www.naszhektar.pl/images/projects/k6.JPG" width="750" height="600" loading="lazy" alt="Owca je z ręki"></span></span></div>
-      <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="https://www.naszhektar.pl/images/projects/k3.JPG" width="750" height="600" loading="lazy" alt="Owce na łące, nisko nad nimi słońce"></span></span></div>
-      <div class="wys"><span class="foto"><span style="--x:33;--y:255;--w:248;--h:333"><img src="https://www.naszhektar.pl/images/projects/k5.JPG" width="750" height="600" loading="lazy" alt="Pomidory dojrzewające na krzaku"></span></span></div>
-      <div><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k5.JPG" width="750" height="600" loading="lazy" alt="Ogórki, pomidor i borówki w emaliowanym durszlaku"></span></span></div>
-      <div><span class="foto"><span style="--x:33;--y:12;--w:337;--h:231"><img src="https://www.naszhektar.pl/images/projects/k1.JPG" width="750" height="600" loading="lazy" alt="Zimowy zachód słońca nad ośnieżonym płotem"></span></span></div>
-      <div><span class="foto"><span style="--x:293;--y:255;--w:430;--h:333"><img src="https://www.naszhektar.pl/images/projects/k3.JPG" width="750" height="600" loading="lazy" alt="Dwa jagnięta w wysokiej trawie"></span></span></div>
-    </div>
-  </div>
-</section>
-
-<section id="o-nas">
-  <div class="srodek dwa o-nas-w">
-    <div>
-      <h2>O&nbsp;nas</h2>
-      <p class="wstep">Jesteśmy Kasia i&nbsp;Paweł, prowadzimy małe gospodarstwo w&nbsp;Charzynie. Mamy owce, kury, kucyki i&nbsp;konie. Hodujemy też króliki rasy baran francuski.</p>
-      <p class="wstep">Stawiamy na jakość, nie na ilość: szanujemy nasze zwierzęta i&nbsp;dbamy o&nbsp;nie każdego dnia.</p>
-    </div>
-    <figure><div class="jedno"><span class="foto"><span style="--x:381;--y:12;--w:342;--h:231"><img src="https://www.naszhektar.pl/images/projects/k5.JPG" width="750" height="600" loading="lazy" alt="Kobieta z wiklinowym koszem przy stoisku z chlebem i drożdżówkami"></span></span></div><figcaption>Nasz chleb i&nbsp;drożdżówki</figcaption></figure>
-  </div>
-</section>
-
-<section class="szare" id="kontakt">
+<section id="dojazd">
   <div class="srodek kontakt-w">
     <div>
-      <h2>Kontakt i&nbsp;dojazd</h2>
-      <dl class="dane">
-        <div><dt>Telefon</dt><dd><a class="duzy" href="tel:+48600331860">600&nbsp;331&nbsp;860</a></dd></div>
-        <div><dt>E-mail</dt><dd><a href="mailto:naszhektar@gmail.com">naszhektar@gmail.com</a></dd></div>
-        <div><dt>Messenger</dt><dd><a href="https://m.me/naszhektar" target="_blank" rel="noopener">napisz do nas</a></dd></div>
-        <div><dt>Adres</dt><dd>Charzyno 13a, <span class="nb">78-122 Charzyno</span></dd></div>
-        <div><dt>Dojazd</dt><dd>13&nbsp;km od Kołobrzegu, 15–20&nbsp;minut samochodem przez&nbsp;S6</dd></div>
-      </dl>
+      <h2>Dojazd</h2>
+      <p class="wstep">Charzyno 13a, <span class="nb">78-122 Charzyno.</span> Z&nbsp;Kołobrzegu jest 13&nbsp;km, czyli 15–20&nbsp;minut samochodem przez&nbsp;S6.</p>
       <p class="umow">Zanim przyjedziesz, zadzwoń i&nbsp;umów wizytę.</p>
       <div class="rzad">
-        <a class="btn btn-p" href="tel:+48600331860"><svg aria-hidden="true"><use href="#i-tel"/></svg>Zadzwoń</a>
+        <a class="btn btn-p" href="tel:+48600331860"><svg aria-hidden="true"><use href="#i-tel"/></svg>600&nbsp;331&nbsp;860</a>
         <a class="btn btn-o" href="https://www.google.com/maps/dir/?api=1&amp;destination=Nasz+Hektar%2C+Charzyno+13a&amp;destination_place_id=ChIJBzWnHfhBAEcRxgozoosGn-o" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Wyznacz trasę</a>
       </div>
     </div>
@@ -667,9 +676,9 @@ figcaption{margin-top:8px;font-size:16px}
 <footer class="stopka">
   <div class="srodek">
     <div class="kolumny">
-      <div><img src="https://www.naszhektar.pl/images/logo.png" width="320" height="60" alt="Nasz Hektar"><p>Gospodarstwo agroturystyczne<br>w&nbsp;Charzynie koło Kołobrzegu</p></div>
-      <div><h2>Oferta</h2><ul><li><a href="#kucyki">Spotkania z&nbsp;kucykami</a></li><li><a href="#chleb">Chleb na zakwasie</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#wycieczki">Wycieczki szkolne</a></li><li><a href="#nocleg">Nocleg</a></li><li><a href="#o-nas">Hodowla królików</a></li></ul></div>
-      <div><h2>Kontakt</h2><ul><li><a href="tel:+48600331860">600&nbsp;331&nbsp;860</a></li><li><a href="mailto:naszhektar@gmail.com">naszhektar@gmail.com</a></li><li><a href="#kontakt">Charzyno 13a, <span class="nb">78-122 Charzyno</span></a></li></ul></div>
+      <div><img src="img/logo.png" width="320" height="60" alt="Nasz Hektar"><p>Gospodarstwo agroturystyczne<br>w&nbsp;Charzynie koło Kołobrzegu</p></div>
+      <div><h2>Oferta</h2><ul><li><a href="#kucyki">Spotkania z&nbsp;kucykami</a></li><li><a href="#chleb">Chleb na zakwasie</a></li><li><a href="#warsztaty">Warsztaty</a></li><li><a href="#wycieczki">Wycieczki szkolne</a></li><li><a href="#nocleg">Nocleg</a></li><li><a href="#kroliki">Hodowla królików</a></li></ul></div>
+      <div><h2>Kontakt</h2><ul><li><a href="tel:+48600331860">600&nbsp;331&nbsp;860</a></li><li><a href="mailto:naszhektar@gmail.com">naszhektar@gmail.com</a></li><li><a href="#dojazd">Charzyno 13a, <span class="nb">78-122 Charzyno</span></a></li></ul></div>
       <div><h2>Nasze profile</h2><ul><li><a href="https://www.facebook.com/naszhektar/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/nasz_hektar/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@nasz.hektar" target="_blank" rel="noopener">TikTok</a></li></ul></div>
     </div>
     <div class="dol"><span>© 2026 Nasz Hektar</span><button type="button" id="cookie" hidden>Ustawienia cookie</button><span>Projekt nowej strony, grudzień 2026</span></div>
@@ -680,7 +689,7 @@ figcaption{margin-top:8px;font-size:16px}
   <a href="tel:+48600331860"><svg aria-hidden="true"><use href="#i-tel"/></svg>Zadzwoń</a>
   <a href="#kucyki"><svg aria-hidden="true"><use href="#i-kucyk"/></svg>Kucyki</a>
   <a href="#zamow"><svg aria-hidden="true"><use href="#i-chleb"/></svg>Chleb</a>
-  <a href="#kontakt"><svg aria-hidden="true"><use href="#i-pin"/></svg>Dojazd</a>
+  <a href="#dojazd"><svg aria-hidden="true"><use href="#i-pin"/></svg>Dojazd</a>
 </nav>
 <div class="dymek" role="status" id="dymek"></div>
 
@@ -917,8 +926,7 @@ figcaption{margin-top:8px;font-size:16px}
       if (ile >= .35) {
         f.pozaEkranem = false;
         if (f.ramka) { if (!f.gosc) powiedz(f, 'play'); }
-        else if (f === filmy[0]) wlacz(f);
-        // kolejne wczytują się, gdy ktoś zatrzyma się przy nich na pół sekundy, a nie przy skoku przez całą stronę
+        // film wczytuje się, gdy ktoś zatrzyma się przy nich na pół sekundy, a nie przy skoku przez całą stronę
         else if (!f.czeka) f.czeka = setTimeout(() => { f.czeka = 0; wlacz(f); }, 500);
       } else if (ile < .1) {
         clearTimeout(f.czeka); f.czeka = 0;
