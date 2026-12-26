@@ -866,6 +866,18 @@ figcaption{margin-top:8px;font-size:16px}
   let wolno = false; // czy wolno wczytać TikToka i mapę
   const podpis = (film, tekst) => { $('.plakat>span:last-child', film).lastChild.data = tekst; };
   const powiedz = (film, type) => film.ramka?.contentWindow?.postMessage({ type, 'x-tiktok-player': true }, TIKTOK);
+  // telefon sam puszcza tylko wyciszone filmy, a odtwarzacz potrafi przeoczyć pierwszą prośbę, więc ponawiamy ją kilka razy
+  const rusz = film => {
+    clearTimeout(film.ponow);
+    let proba = 0;
+    const popros = () => {
+      if (!film.gotowy || film.leci || film.pozaEkranem || film.gosc) return;
+      if (!film.gral) powiedz(film, 'mute'); // potem o dźwięku decyduje gość
+      powiedz(film, 'play');
+      if (proba < 4) film.ponow = setTimeout(popros, 700 * ++proba);
+    };
+    popros();
+  };
   const wlacz = film => {
     if (film.ramka || film.zepsuty) return;
     film.od = Date.now();
@@ -897,16 +909,16 @@ figcaption{margin-top:8px;font-size:16px}
     if (type === 'onPlayerReady') {
       film.gotowy = true;
       // sam z siebie odtwarzacz rusza dopiero, gdy widać prawie cały film, więc prosimy go o start od razu
-      if (!film.pozaEkranem) powiedz(film, 'play');
+      rusz(film);
     }
     if (type === 'onStateChange') {
       clearTimeout(film.zaChwile);
       film.leci = value === 1;
-      if (film.leci) { film.gosc = false; film.zaChwile = setTimeout(pokazFilm, 1500, film, true); }
+      if (film.leci) { film.gral = true; film.gosc = false; film.zaChwile = setTimeout(pokazFilm, 1500, film, true); }
       // zatrzymany odtwarzacz zasłania film planszą „More videos on TikTok”, więc poza ekranem wraca zdjęcie
       if (value === 2 && film.pozaEkranem) pokazFilm(film, false);
       // gość sam zatrzymał film, więc nie włączamy go z powrotem
-      else if (value === 2 && !document.hidden && film.classList.contains('gra')) film.gosc = true;
+      else if (value === 2 && !document.hidden && film.gral && film.classList.contains('gra')) film.gosc = true;
     }
     // odsłaniamy film po 0,2 s nagrania, żeby nie mignął czarny ekran
     if (type === 'onCurrentTime' && film.leci && value && value.currentTime >= .2) pokazFilm(film, true);
@@ -925,7 +937,7 @@ figcaption{margin-top:8px;font-size:16px}
     const oko = new IntersectionObserver(wpisy => wpisy.forEach(({ target: f, intersectionRatio: ile }) => {
       if (ile >= .35) {
         f.pozaEkranem = false;
-        if (f.ramka) { if (!f.gosc) powiedz(f, 'play'); }
+        if (f.ramka) rusz(f);
         // film wczytuje się, gdy ktoś zatrzyma się przy nich na pół sekundy, a nie przy skoku przez całą stronę
         else if (!f.czeka) f.czeka = setTimeout(() => { f.czeka = 0; wlacz(f); }, 500);
       } else if (ile < .1) {
@@ -937,8 +949,10 @@ figcaption{margin-top:8px;font-size:16px}
   };
   // powrót na stronę, na przykład po rozmowie telefonicznej: widoczne filmy lecą dalej
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) filmy.forEach(f => { if (f.gotowy && !f.pozaEkranem && !f.gosc) powiedz(f, 'play'); });
+    if (!document.hidden) filmy.forEach(f => { rusz(f); });
   });
+  // ostatnia deska ratunku: niektóre telefony pozwalają na start dopiero po pierwszym dotknięciu strony
+  if (!bezRuchu) addEventListener('touchend', () => filmy.forEach(f => { if (!f.gral) rusz(f); }), { passive: true });
   // klik w zdjęcie włącza film na miejscu, a bez zgody albo gdy odtwarzacz nie odpowiada, otwiera film na TikToku
   filmy.forEach(f => $('.plakat', f).addEventListener('click', e => {
     const wczytujeSie = f.ramka && !f.gotowy;
